@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { ClerkProvider } from "@clerk/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import App from "./App";
 import "./styles.css";
 
@@ -14,9 +15,13 @@ ReactDOM.createRoot(root).render(
     {publishableKey ? (
       <ClerkProvider publishableKey={publishableKey}>
         <App />
+        <SpeedInsights />
       </ClerkProvider>
     ) : (
-      <App />
+      <>
+        <App />
+        <SpeedInsights />
+      </>
     )}
   </React.StrictMode>,
 );
